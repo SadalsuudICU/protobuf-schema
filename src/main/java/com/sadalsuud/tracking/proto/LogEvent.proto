@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+//package log.v1;
+
+//option java_multiple_files = true;
+//option java_package = "com.sadalsuud.tracking.schema.generated";
+option java_outer_classname = "LogProto";
+
+message LogEvent {
+
+  // ========= 通用字段（必传，强类型） =========
+  CommonFields common = 1;
+
+  // ========= 套餐字段（可选，多组） =========
+  repeated Package packages = 2;
+
+  // ========= 事件自定义字段（可选） =========
+  Properties properties = 3;
+
+}
+
+
+message CommonFields {
+
+  string channel = 1;
+
+  string event_code = 2;
+
+  string deviceType = 3;
+
+  int32 schemaVersion = 4;
+
+  string os = 5;
+
+  string deviceId = 6;
+
+  string ip = 7;
+
+  int32 network = 8;
+
+  string os_version = 9;
+
+  string serial_no = 10;
+
+  string uid = 11;
+
+  string app_id = 12;
+
+  string app_version = 13;
+
+  repeated string package_selector = 14;
+
+}
+
+
+message Package {
+
+  // 套餐 ID（必须和 package_selector 对应）
+  string package_id = 1;
+
+  // 套餐字段 payload（protobuf wire format）
+  bytes payload = 2;
+
+}
+
+message Properties {
+
+  // 事件自定义字段 payload
+  bytes payload = 1;
+
+}
+
+

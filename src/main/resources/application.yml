@@ -1,0 +1,80 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:tracking;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+    # 连接池优化
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  h2:
+    console:
+      enabled: true       # 必须启用 H2 控制台
+      path: /h2-console   # 控制台访问路径
+      settings:
+        web-allow-others: true   # 如果需要局域网访问
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false  # 生产环境关闭 SQL 日志
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
+  sql:
+    init:
+      mode: never
+
+# 服务器配置
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 200          # 最大线程数
+      min-spare: 10     # 最小空闲线程
+    max-connections: 10000
+    accept-count: 100
+    connection-timeout: 20000
+
+# Schema 缓存配置
+schema:
+  cache:
+    max-size: 5000           # 最大缓存 schema 数量
+    expire-minutes: 60       # 缓存过期时间（分钟）
+    warmup: true             # 启动时预热
+
+# 性能监控
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.sadalsuud.tracking: INFO
+    org.springframework.web: WARN
+    org.hibernate: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/application.log
+    max-size: 100MB
+    max-history: 10
+

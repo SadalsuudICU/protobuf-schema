@@ -1,0 +1,106 @@
+{
+  "eventCode": "page_view",
+  "deviceType": "android",
+  "schemaVersion": 1,
+  "description": "Event: page_view for android",
+  "properties": {
+    "messageName": "PageViewProperties",
+    "fields": [
+      {
+        "name": "page_url",
+        "type": "string",
+        "required": true,
+        "repeated": false,
+        "description": "page_url field",
+        "fieldNumber": 1,
+        "validation": {
+          "maxLength": 1000
+        }
+      },
+      {
+        "name": "page_title",
+        "type": "string",
+        "required": true,
+        "repeated": false,
+        "description": "page_title field",
+        "fieldNumber": 2,
+        "validation": {
+          "maxLength": 1000
+        }
+      },
+      {
+        "name": "duration",
+        "type": "int64",
+        "required": true,
+        "repeated": false,
+        "description": "duration field",
+        "fieldNumber": 3,
+        "validation": {
+          "minValue": -9223372036854775808,
+          "maxValue": 9223372036854775807
+        }
+      }
+    ]
+  },
+  "packages": [
+    {
+      "packageId": "user_info",
+      "messageName": "UserInfo",
+      "description": "Package: user_info",
+      "fields": [
+        {
+          "name": "user_id",
+          "type": "string",
+          "required": true,
+          "repeated": false,
+          "description": "user_id field",
+          "fieldNumber": 1,
+          "validation": {
+            "maxLength": 1000
+          }
+        },
+        {
+          "name": "user_level",
+          "type": "int32",
+          "required": true,
+          "repeated": false,
+          "description": "user_level field",
+          "fieldNumber": 2,
+          "validation": {
+            "minValue": -9223372036854775808,
+            "maxValue": 9223372036854775807
+          }
+        }
+      ]
+    },
+    {
+      "packageId": "device_info",
+      "messageName": "DeviceInfo",
+      "description": "Package: device_info",
+      "fields": [
+        {
+          "name": "device_model",
+          "type": "string",
+          "required": true,
+          "repeated": false,
+          "description": "device_model field",
+          "fieldNumber": 1,
+          "validation": {
+            "maxLength": 1000
+          }
+        },
+        {
+          "name": "os_version",
+          "type": "string",
+          "required": true,
+          "repeated": false,
+          "description": "os_version field",
+          "fieldNumber": 2,
+          "validation": {
+            "maxLength": 1000
+          }
+        }
+      ]
+    }
+  ]
+}
